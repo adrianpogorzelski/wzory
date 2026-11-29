@@ -1,0 +1,36 @@
+/* =========================================
+   PODGLĄD DOKUMENTU A4
+   ========================================= */
+
+#document-preview {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm;
+  box-sizing: border-box;
+  transform-origin: top left;
+}
+
+/* Typografia dokumentu: neutralna, czarna, jak na papierze */
+#document-preview article {
+  color: #000000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+
+#document-preview :is(h1, h2, h3, h4) {
+  color: #000000;
+}
+
+/* Brak górnego marginesu akapitów (nadpisuje prose).
+   Uwaga: klasy mt-* na <p> wewnątrz dokumentu są przez to ignorowane, używaj mb-*. */
+#document-preview p {
+  margin-top: 0;
+}
+
+/* Puste miejsce do wypełnienia ręcznie na wydruku (dodawane skryptem przed drukiem) */
+.print-blank {
+  display: inline-block;
+  min-width: 12em;
+  border-bottom: 1px solid #000;
+}

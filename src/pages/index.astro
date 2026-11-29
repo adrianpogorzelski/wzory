@@ -4,6 +4,7 @@ import CategoryCard from '../components/CategoryCard.astro';
 import SearchBox from '../components/SearchBox.astro';
 import { getCollection } from 'astro:content';
 import { getCategories } from '../utils/categories';
+import { ROUTES, categoryUrl } from '../utils/routes';
 
 const documents = await getCollection('documents');
 const categories = getCategories(documents);
@@ -22,9 +23,9 @@ const categories = getCategories(documents);
     <h2 class="text-xl font-bold mb-4">Kategorie</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {categories.map((c) => (
-        <CategoryCard name={c.name} href={`/categories/${c.slug}`} count={c.count} />
+        <CategoryCard name={c.name} href={categoryUrl(c.slug)} count={c.count} />
       ))}
-      <CategoryCard name="Wszystkie dokumenty" href="/documents" count={documents.length} />
+      <CategoryCard name="Wszystkie dokumenty" href={ROUTES.documents} count={documents.length} />
     </div>
   </section>
 </Layout>

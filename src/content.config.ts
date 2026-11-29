@@ -9,7 +9,14 @@ const documents = defineCollection({
     description: z.string(),
     calculator: z.string().optional(), // nazwa kalkulatora z src/utils/calculators.ts
     groups: z
-      .array(z.object({ id: z.string(), title: z.string(), description: z.string() }))
+      .array(
+        z.object({
+          id: z.string(),
+          title: z.string(),
+          description: z.string(),
+          showWhen: z.string().optional(), // sekcja widoczna tylko przy danym wyborze
+        })
+      )
       .optional(),
     fields: z.array(
       z.object({
@@ -18,7 +25,7 @@ const documents = defineCollection({
         type: z.enum(['text', 'date', 'person', 'choice', 'list', 'checkbox', 'note']).default('text'),
         placeholder: z.string().optional(),
         group: z.string().optional(),
-        inputmode: z.enum(['text', 'numeric']).optional(),
+        inputmode: z.enum(['text', 'numeric', 'tel']).optional(),
         maxlength: z.number().optional(),
         options: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
         showWhen: z.string().optional(), // "pole=a,b" albo kilka warunków po średniku: "pole=a;inne=b"

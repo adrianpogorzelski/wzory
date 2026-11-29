@@ -1,5 +1,6 @@
 ---
 import type { Category } from '../utils/categories';
+import { ROUTES, categoryUrl } from '../utils/routes';
 
 interface Props {
   categories: Category[];
@@ -8,7 +9,7 @@ interface Props {
 const { categories } = Astro.props;
 ---
 
-<li><a href="/documents" class="font-semibold">Wszystkie dokumenty</a></li>
+<li><a href={ROUTES.documents} class="font-semibold">Wszystkie dokumenty</a></li>
 {categories.map((c) => (
-  <li><a href={`/categories/${c.slug}`}>{c.name}</a></li>
+  <li><a href={categoryUrl(c.slug)}>{c.name}</a></li>
 ))}

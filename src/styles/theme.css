@@ -1,0 +1,56 @@
+/* =========================================
+   MOTYW DAISYUI "wzory"
+   Tu zmieniasz kolory marki.
+   ========================================= */
+
+@plugin "daisyui" {
+  themes: wzory --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "wzory";
+  default: true;
+  color-scheme: light;
+
+  /* Marka */
+  --color-primary: #243B53;
+  --color-primary-content: #FFFFFF;
+
+  --color-secondary: #3D718A;
+  --color-secondary-content: #FFFFFF;
+
+  --color-accent: #D6A85F;
+  --color-accent-content: #243B53;
+
+  /* Neutralne */
+  --color-neutral: #354052;
+  --color-neutral-content: #FFFFFF;
+
+  /* Powierzchnie */
+  --color-base-100: #FFFFFF;
+  --color-base-200: #F8F7F3;
+  --color-base-300: #D9E0E5;
+  --color-base-content: #354052;
+
+  /* Statusy */
+  --color-info: #3D718A;
+  --color-info-content: #FFFFFF;
+
+  --color-success: #34745A;
+  --color-success-content: #FFFFFF;
+
+  --color-warning: #D6A85F;
+  --color-warning-content: #243B53;
+
+  --color-error: #B54747;
+  --color-error-content: #FFFFFF;
+
+  /* Geometria */
+  --radius-selector: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 0.875rem;
+
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}

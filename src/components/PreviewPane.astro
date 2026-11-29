@@ -1,0 +1,38 @@
+---
+// Podgląd kartki A4. Treść dokumentu przychodzi przez slot.
+// Na komputerze panel jest przyklejony do okna, na telefonie wysuwa się z prawej (skrypt: drawer.ts).
+---
+
+<div
+  id="preview-pane"
+  data-open="false"
+  class="fixed top-0 bottom-0 right-0 z-40 w-[94vw] max-w-[640px] translate-x-full overflow-y-auto bg-base-200 p-3 shadow-2xl transition-transform duration-300 data-[open=true]:translate-x-0 lg:sticky lg:top-4 lg:bottom-auto lg:right-auto lg:z-auto lg:self-start lg:max-h-[calc(100dvh_-_2rem)] lg:w-auto lg:max-w-none lg:flex-1 lg:min-w-0 lg:translate-x-0 lg:bg-transparent lg:p-2 lg:shadow-none"
+>
+  <div class="mb-2 flex items-center justify-between lg:hidden print:hidden">
+    <span class="text-sm font-semibold">Podgląd dokumentu</span>
+    <button type="button" id="close-preview" class="btn btn-sm btn-circle btn-ghost" aria-label="Zamknij podgląd">✕</button>
+  </div>
+
+  <div id="page-frame" class="mx-auto w-full max-w-[1100px] lg:max-w-[min(1100px,calc((100dvh_-_3.5rem)_/_1.414))]">
+    <div id="page-sizer">
+      <div id="document-preview" class="bg-white text-black shadow-2xl border border-base-200">
+        <article class="prose prose-slate max-w-none leading-relaxed text-gray-900">
+          <slot />
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- tło i uchwyt panelu (tylko telefon/tablet) -->
+<div
+  id="preview-backdrop"
+  data-open="false"
+  class="fixed inset-0 z-30 bg-black/40 opacity-0 pointer-events-none transition-opacity data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto lg:hidden print:hidden"
+></div>
+
+<button
+  type="button"
+  id="open-preview"
+  class="fixed right-0 top-1/2 z-20 -translate-y-1/2 rounded-l-xl bg-primary px-2 py-4 text-sm font-semibold text-primary-content shadow-lg [writing-mode:vertical-rl] lg:hidden print:hidden"
+>Podgląd</button>

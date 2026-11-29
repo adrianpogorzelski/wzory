@@ -26,7 +26,7 @@ fields:
   - { id: employer-name, label: "Nazwa pracodawcy", group: employer, placeholder: "np. ABC Sp. z o.o." }
   - { id: employer-address, label: "Adres siedziby", group: employer, placeholder: "np. ul. Prosta 1, 00-001 Warszawa" }
 
-  - { id: contract-date, label: "Data zawarcia umowy", type: date, group: contract }
+  - { id: contract-date, label: "Data zawarcia umowy", type: date, group: contract, hint: "Do wyliczenia stażu przyjmujemy tę datę jako początek zatrudnienia. Jeśli pracowałeś u tego pracodawcy wcześniej, uzupełnij niżej pole „Zatrudniony u pracodawcy od”." }
   - { id: contract-type, label: "Rodzaj umowy", type: choice, group: contract, options: [{ value: indefinite, label: "Na czas nieokreślony" }, { value: fixed, label: "Na czas określony" }, { value: probation, label: "Na okres próbny" }], hint: "Umowę na czas określony można wypowiedzieć tylko wtedy, gdy strony przewidziały taką możliwość w umowie." }
   - { id: auto-notice, label: "Wylicz okres wypowiedzenia i datę rozwiązania umowy automatycznie", type: checkbox, group: contract, checked: true }
   - { id: tenure-start, label: "Zatrudniony u pracodawcy od", type: date, group: contract, optional: true, showWhen: "auto-notice=yes;contract-type=indefinite,fixed", hint: "Wypełnij tylko, jeśli pracujesz u tego pracodawcy dłużej, niż wynika z daty tej umowy (np. po wcześniejszych umowach). Okresy zatrudnienia u jednego pracodawcy się sumują." }

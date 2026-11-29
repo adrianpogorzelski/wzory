@@ -1,0 +1,67 @@
+/* =========================================
+   OKRUSZKI (DaisyUI .breadcrumbs)
+   ========================================= */
+
+.breadcrumbs {
+  margin: 0 0 12px;
+  padding: 0;
+
+  color: var(--color-muted);
+
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.breadcrumbs a {
+  color: var(--color-secondary);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .breadcrumbs {
+    margin-bottom: 10px;
+    font-size: 0.8125rem;
+  }
+}
+
+/* =========================================
+   DAISYUI: DROBNE DOSTOSOWANIA
+   ========================================= */
+
+.btn-primary,
+.btn-accent {
+  box-shadow: var(--elevation-1);
+
+  transition:
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.btn-primary:hover,
+.btn-accent:hover {
+  box-shadow: var(--elevation-2);
+}
+
+.btn-primary:active,
+.btn-accent:active {
+  transform: translateY(1px);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--color-secondary);
+
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-secondary) 16%, transparent);
+}
+
+.menu a {
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}

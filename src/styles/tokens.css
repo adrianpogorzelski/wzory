@@ -1,0 +1,17 @@
+/* Kolor wyciszony (opisy, podpowiedzi): klasa `text-muted`.
+   Kontrast ok. 5,8:1 na bieli i 5,4:1 na tle strony (wartości orientacyjne). */
+@theme {
+  --color-muted: #5B6676;
+}
+
+:root {
+  --surface-blue: #DCE8F0;
+  --border-strong: #B7C5D0;
+
+  /* Cienie. Nazwa `elevation`, bo `--shadow-*` należy do przestrzeni nazw Tailwinda. */
+  --elevation-1: 0 2px 8px color-mix(in srgb, var(--color-primary) 6%, transparent);
+  --elevation-2: 0 5px 18px color-mix(in srgb, var(--color-primary) 9%, transparent);
+  --elevation-3: 0 8px 24px color-mix(in srgb, var(--color-primary) 12%, transparent);
+
+  --transition-fast: 160ms ease;
+}

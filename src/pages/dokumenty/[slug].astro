@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import DocumentForm from '../../components/DocumentForm.astro';
+import PreviewPane from '../../components/PreviewPane.astro';
+import MissingFieldsDialog from '../../components/MissingFieldsDialog.astro';
+import { getCollection, render } from 'astro:content';
+import { slugify } from '../../utils/categories';
+import { categoryUrl } from '../../utils/routes';
+
+export async function getStaticPaths() {
+  const documents = await getCollection('documents');
+  return documents.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+const { title, categories, fields, groups, calculator } = doc.data;
+const category = categories[0]; // pierwsza kategoria jest główna (okruszki)
+---
+
+<Layout title={title}>
+  <PageHeader
+    title={title}
+    crumbs={[
+      { label: category, href: categoryUrl(slugify(category)) },
+      { label: title },
+    ]}
+  />
+
+  <div class="flex flex-col gap-8 lg:flex-row lg:items-start">
+    <DocumentForm fields={fields} groups={groups} calculator={calculator} />
+    <PreviewPane><Content /></PreviewPane>
+  </div>
+
+  <MissingFieldsDialog />
+</Layout>
+
+<script>
+  import '../../scripts/editor';
+</script>

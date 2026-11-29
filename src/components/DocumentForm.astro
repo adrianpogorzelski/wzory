@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormField from './FormField.astro';
+
+type Data = CollectionEntry<'documents'>['data'];
+
+interface Props {
+  fields: Data['fields'];
+  groups?: Data['groups'];
+  calculator?: string;
+}
+
+const { fields, groups = [], calculator } = Astro.props;
+
+const ungrouped = fields.filter((f) => !f.group);
+const grouped = groups.map((g) => ({ ...g, fields: fields.filter((f) => f.group === g.id) }));
+---
+
+<form
+  id="document-form"
+  data-calculator={calculator}
+  class="card bg-base-100 shadow-xl p-6 border border-base-200 w-full space-y-4 lg:w-max lg:min-w-64 lg:shrink-0 print:hidden"
+>
+  <h2 class="text-2xl font-bold">Dane dokumentu</h2>
+
+  {ungrouped.map((f) => <FormField field={f} />)}
+
+  {grouped.map((g) => (
+    <fieldset
+      class:list={['border border-base-300 rounded-box p-4', g.showWhen && 'hidden']}
+      data-show-when={g.showWhen}
+    >
+      <legend class="px-2 font-semibold">{g.title}</legend>
+      <p class="text-sm text-muted max-w-xs mb-3">{g.description}</p>
+      <div class="flex flex-col gap-4">
+        {g.fields.map((f) => <FormField field={f} />)}
+      </div>
+    </fieldset>
+  ))}
+
+  <button type="button" id="print-btn" class="btn btn-accent w-full">Drukuj / Pobierz PDF</button>
+</form>
