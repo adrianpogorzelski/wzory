@@ -10,7 +10,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "prepare": "husky"
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -21,9 +24,9 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
     "daisyui": "^5.7.50",
     "gray-matter": "^4.0.3",
-    "husky": "^9.1.7",
     "jsdom": "^31.0.1",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

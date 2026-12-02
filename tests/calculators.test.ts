@@ -62,14 +62,31 @@ describe('termination-notice', () => {
   });
 
   // niezmienniki: sprawdzają każdy dzień roku, a nie pojedyncze przykłady
-  it('okres w tygodniach zawsze kończy się w sobotę', () => {
-    for (let day = 0; day < 365; day++) {
-      const d = new Date(2026, 0, 1 + day);
-      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      const end = run({ ...base, date: iso, 'contract-date': '2026-01-01' }).set?.['end-date'];
-      if (!end) continue;
-      const [y, m, dd] = end.split('-').map(Number);
-      expect(new Date(y, m - 1, dd).getDay()).toBe(6);
+  const iso = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  const parse = (s: string) => {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  };
+
+  const everyDayOf2026 = Array.from({ length: 365 }, (_, i) => new Date(2026, 0, 1 + i));
+
+  it('świeża umowa: 2 tygodnie, koniec zawsze w sobotę', () => {
+    for (const day of everyDayOf2026) {
+      const result = run({ ...base, date: iso(day), 'contract-date': iso(day) });
+      expect(result.set?.['notice-regular'], iso(day)).toBe('w2');
+      expect(parse(result.set!['end-date']).getDay(), iso(day)).toBe(6);
+    }
+  });
+
+  it('długi staż: 3 miesiące, koniec zawsze w ostatnim dniu miesiąca', () => {
+    for (const day of everyDayOf2026) {
+      const result = run({ ...base, date: iso(day), 'contract-date': '2015-01-01' });
+      expect(result.set?.['notice-regular'], iso(day)).toBe('m3');
+      const end = parse(result.set!['end-date']);
+      const nextDay = new Date(end.getFullYear(), end.getMonth(), end.getDate() + 1);
+      expect(nextDay.getDate(), iso(day)).toBe(1);
     }
   });
 });

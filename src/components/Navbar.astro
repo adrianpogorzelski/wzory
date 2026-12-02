@@ -5,11 +5,6 @@ import SearchBox from './SearchBox.astro';
 import CategoryMenu from './CategoryMenu.astro';
 import { CONTAINER } from '../utils/layout';
 
-interface Props {
-  containerClass?: string;
-}
-
-const { containerClass = 'max-w-5xl' } = Astro.props;
 const categories = getCategories(await getCollection('documents'));
 ---
 

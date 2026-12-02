@@ -1,7 +1,7 @@
 export interface SearchItem {
   title: string;
   description: string;
-  categories: string;
+  categories: string[];
   url: string;
 }
 
@@ -19,12 +19,12 @@ export function search(items: SearchItem[], query: string, limit = 8): SearchIte
   return items
     .map((item) => {
       const title = normalize(item.title);
-      const rest = normalize(`${item.description} ${item.categories}`);
+      const rest = normalize(`${item.description} ${item.categories.join(' ')}`);
       let score = 0;
       for (const t of tokens) {
-        if (title.includes(t)) score += 3;        // trafienie w tytule waży więcej
+        if (title.includes(t)) score += 3; // trafienie w tytule waży więcej
         else if (rest.includes(t)) score += 1;
-        else return { item, score: 0 };           // każdy wpisany wyraz musi gdzieś wystąpić
+        else return { item, score: 0 }; // każdy wpisany wyraz musi gdzieś wystąpić
       }
       return { item, score };
     })
